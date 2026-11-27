@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>.env テンプレート化ツール</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="env-parser.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <header class="page-header">
+      <h1>.env テンプレート化ツール</h1>
+      <p class="subtitle"><code>.env</code> の内容を貼るか読み込むと、値を空にしてキーだけを残した <code>.env.example</code> 用のテキストを生成します。</p>
+    </header>
+
+    <div id="message-area" class="message-area" role="status" aria-live="polite" hidden></div>
+
+    <main class="main-content">
+      <section class="card" aria-labelledby="input-heading">
+        <div class="section-header">
+          <h2 id="input-heading">入力（.env）</h2>
+          <div>
+            <input type="file" id="file-input" class="visually-hidden">
+            <label for="file-input" class="btn btn-secondary">ファイルを選択</label>
+          </div>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <div class="drop-hint">
+            <span>テキストエリアへの貼り付け・入力、または <code>.env</code> ファイルのドラッグ＆ドロップに対応しています。</span>
+            <span id="file-name" class="file-name"></span>
+          </div>
+          <label for="env-input" class="visually-hidden">.env の入力テキストエリア</label>
+          <textarea
+            id="env-input"
+            class="code-textarea"
+            rows="10"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="# 例:&#10;APP_NAME=example&#10;PORT=3000"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="output-heading">
+        <div class="section-header">
+          <h2 id="output-heading">出力（.env.example）</h2>
+        </div>
+
+        <label for="env-output" class="visually-hidden">変換結果のテキストエリア</label>
+        <textarea
+          id="env-output"
+          class="code-textarea"
+          rows="10"
+          spellcheck="false"
+          autocomplete="off"
+          readonly
+        ></textarea>
+
+        <div class="counts-bar" aria-label="変換件数">
+          <span class="count-item">入力行数: <strong id="count-input">0</strong></span>
+          <span class="count-item">値を空にした行数: <strong id="count-emptied">0</strong></span>
+          <span class="count-item">出力行数: <strong id="count-output">0</strong></span>
+          <span class="count-item">除外した行数: <strong id="count-excluded">0</strong></span>
+        </div>
+
+        <div id="excluded-warning" class="excluded-warning" role="note" hidden>
+          除外した行があります。元の入力と見比べて、必要な行が欠けていないか確認してください
+        </div>
+
+        <div class="action-buttons">
+          <button type="button" id="copy-btn" class="btn btn-primary" disabled>コピー</button>
+          <button type="button" id="download-btn" class="btn btn-secondary" disabled>.env.example としてダウンロード</button>
+        </div>
+      </section>
+
+      <section class="card notes-card" aria-labelledby="notes-heading">
+        <h2 id="notes-heading">注意</h2>
+        <ul class="notes-list">
+          <li>入力内容はブラウザ内でのみ処理され、外部への送信や保存は行われません。</li>
+          <li>コメント行はそのまま残るため、コメント内に値を書いている場合は共有前に取り除いてください。</li>
+          <li>変換はキーを残して値を空にするだけであり、値の形式チェックや不要キーの整理は行いません。</li>
+          <li>解釈できない行と、引用符で囲まれた複数行の値の2行目以降は出力されず、件数にだけ表示されます（二重引用符の値が <code>\\"</code> で終わる場合など、閉じ引用符を判定できない形では以降の行が除外されます）。</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      © 2026 Zero Dev (tk030) · MIT License ·
+      <a href="https://zero-dev.jp/" target="_blank" rel="noopener noreferrer">zero-dev.jp</a> · 免責
+    </footer>
+  </div>
+</body>
+</html>
